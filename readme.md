@@ -7,7 +7,7 @@
 
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Online-blue)
 
-Добро пожаловать в мой пет-проект! Это практический учебник по языку разметки AsciiDoc, написанный с использованием подхода **Docs-as-Code**.
+Добро пожаловать в мой пет-проект! Это учебник по языку разметки AsciiDoc, написанный с использованием подхода **Docs-as-Code**.
 
 ![Превью проекта](docs/images/screenshot1.png)
 
