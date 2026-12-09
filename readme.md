@@ -47,6 +47,7 @@ gem install asciidoctor
 
 ### Структура проекта
 
+````
 asciidoc-tutorial/
 ├── docs/
 │   ├── index.adoc               # Главный файл (сборщик)
@@ -55,4 +56,4 @@ asciidoc-tutorial/
 │   │   └── 02-modularity.adoc   # Модульность и атрибуты
 │   └── images/                  # Изображения (если есть)
 └── README.md
-
+````
