@@ -2,7 +2,7 @@
 
 :toc: left
 
-:sectnums: |,all|
+:sectnums: |all|
 
 :major-version: 2
 :minor-version: 5
@@ -18,7 +18,7 @@
 
 Для формирования tree можно использовать расширение "Ascii Tree Generator" → vscode extension to generate ascii tree of directories or formatting selected text to tree string.
 
-````
+....
 my-project/
 ├── book.adoc               <-- Главный файл (сборщик)
 ├── chapters/
@@ -27,7 +27,7 @@ my-project/
 │   └── 03-usage.adoc
 └── shared/
     └── disclaimer.adoc     <-- Файл, который вставляется в несколько мест
-````
+....
 
 === Код в главном файле
 
@@ -36,14 +36,14 @@ my-project/
 :doctype: book
 
 // Включаем главы по очереди
-\ include::chapters/01-intro.adoc[]
+\include::chapters/01-intro.adoc[]
 
-\ include::chapters/02-install.adoc[]
+\include::chapters/02-install.adoc[]
 
 // А этот файл можно вставить как в начало, так и в конец
-\ include::shared/disclaimer.adoc[]
+\include::shared/disclaimer.adoc[]
 
-\ include::chapters/03-usage.adoc[]
+\include::chapters/03-usage.adoc[]
 ----
 
 === Сдвиг уровней заголовков (leveloffset)
@@ -55,12 +55,53 @@ my-project/
 
 ----
 // Сделать все заголовки внутри файла на один уровень ниже
-\ include::chapters/01-intro.adoc[leveloffset=+1]
+\include::chapters/01-intro.adoc[leveloffset=+1]
 ----
+
+==== Важно. Сдвиг уровней не сбрасывается автоматически
+
+leveloffset, заданный в директиве include, не сбрасывается автоматически после того, как файл был включён. Это может привести к неожиданному поведению, если вы включаете несколько файлов подряд.
+
+* Если вы используете относительный сдвиг прямо в директиве:
+
+----
+\include::chapter01.adoc[leveloffset=+1]
+
+\include::chapter02.adoc[]   // ← этот файл тоже получит сдвиг +1!
+----
+
+Второй include «унаследует» сдвиг от первого, даже если вы его не указали. Чтобы этого избежать, есть два подхода.
+
+===== Способ 1: Сброс после каждого include (явный)
+
+Самый надёжный способ — явно вернуть смещение к нулю после включения:
+
+----
+\include::chapter01.adoc[leveloffset=+1]
+\:leveloffset: -1
+
+\include::chapter02.adoc[]
+----
+
+Строка :leveloffset: -1 компенсирует предыдущий сдвиг +1 и возвращает уровень заголовков к исходному состоянию .
+
+===== Способ 2: Групповой сдвиг (если файлов много)
+
+Если вы включаете много глав с одинаковым сдвигом, удобнее задать leveloffset один раз вокруг всех директив:
+
+----
+\:leveloffset: +1
+\include::chapter01.adoc[]
+\include::chapter02.adoc[]
+\include::chapter03.adoc[]
+\:leveloffset: -1
+----
+
+Здесь :leveloffset: +1 действует на все три включения, а финальная строка :leveloffset: -1 возвращает всё в исходное состояние.
 
 === Включение по тегам (Выборочная сборка)
 
-Допустим, у вас есть один файл с примерами кода, но для разных версий продукта (Pro и Free) нужны разные куски. 
+Допустим, у вас есть один файл с примерами кода, но для разных версий продукта (Pro и Free) нужны разные куски.
 
 Вы расставляете невидимые маркеры прямо в тексте:
 
@@ -82,7 +123,7 @@ my-project/
 А в главном файле собираете нужную версию:
 
 ----
-\ include::features.adoc[tag=free]
+\include::features.adoc[tag=free]
 ----
 
 === Включение конкретных строк (lines)
@@ -90,7 +131,7 @@ my-project/
 Иногда нужно вставить не весь файл, а только его часть по номерам строк (удобно для больших логов или кода):
 
 ----
-\ include::config-example.yml[lines=10..25]
+\include::config-example.yml[lines=10..25]
 ----
 
 == Атрибуты как переменные (Глобальные замены)
