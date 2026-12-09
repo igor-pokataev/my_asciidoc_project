@@ -1,6 +1,17 @@
 # Азбука AsciiDoc: Учебник по Docs-as-Code
 
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+
+![Made with AsciiDoc](https://img.shields.io/badge/Made%20with-AsciiDoc-orange)
+
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Online-blue)
+
 Добро пожаловать в мой пет-проект! Это практический учебник по языку разметки AsciiDoc, написанный с использованием подхода **Docs-as-Code**.
+
+![Превью проекта](docs/images/screenshot1.png)
+
+👉 **[Читать готовую "Азбуку AsciiDoc" (GitHub Pages)](https://igor-pokataev.github.io/my_asciidoc_project/)**
 
 ## 👨‍💻 Автор
 
