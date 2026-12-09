@@ -40,14 +40,14 @@ my-project/
 :doctype: book
 
 // Включаем главы по очереди
-\include::chapters/01-intro.adoc[]
+include::chapters/01-intro.adoc[]
 
-\include::chapters/02-install.adoc[]
+include::chapters/02-install.adoc[]
 
 // А этот файл можно вставить как в начало, так и в конец
-\include::shared/disclaimer.adoc[]
+include::shared/disclaimer.adoc[]
 
-\include::chapters/03-usage.adoc[]
+include::chapters/03-usage.adoc[]
 ----
 
 [[modularity-leveloffset]]
@@ -60,7 +60,7 @@ my-project/
 
 ----
 // Сделать все заголовки внутри файла на один уровень ниже
-\include::chapters/01-intro.adoc[leveloffset=+1]
+include::chapters/01-intro.adoc[leveloffset=+1]
 ----
 
 ==== Важно. Сдвиг уровней не сбрасывается автоматически
@@ -70,9 +70,9 @@ leveloffset, заданный в директиве include, не сбрасыв
 * Если вы используете относительный сдвиг прямо в директиве:
 
 ----
-\include::chapter01.adoc[leveloffset=+1]
+include::chapter01.adoc[leveloffset=+1]
 
-\include::chapter02.adoc[]   // ← этот файл тоже получит сдвиг +1!
+include::chapter02.adoc[]   // ← этот файл тоже получит сдвиг +1!
 ----
 
 Второй include «унаследует» сдвиг от первого, даже если вы его не указали. Чтобы этого избежать, есть два подхода.
@@ -82,10 +82,10 @@ leveloffset, заданный в директиве include, не сбрасыв
 Самый надёжный способ — явно вернуть смещение к нулю после включения:
 
 ----
-\include::chapter01.adoc[leveloffset=+1]
-\:leveloffset: -1
+include::chapter01.adoc[leveloffset=+1]
+:leveloffset: -1
 
-\include::chapter02.adoc[]
+include::chapter02.adoc[]
 ----
 
 Строка :leveloffset: -1 компенсирует предыдущий сдвиг +1 и возвращает уровень заголовков к исходному состоянию .
@@ -95,11 +95,11 @@ leveloffset, заданный в директиве include, не сбрасыв
 Если вы включаете много глав с одинаковым сдвигом, удобнее задать leveloffset один раз вокруг всех директив:
 
 ----
-\:leveloffset: +1
-\include::chapter01.adoc[]
-\include::chapter02.adoc[]
-\include::chapter03.adoc[]
-\:leveloffset: -1
+:leveloffset: +1
+include::chapter01.adoc[]
+include::chapter02.adoc[]
+include::chapter03.adoc[]
+:leveloffset: -1
 ----
 
 Здесь :leveloffset: +1 действует на все три включения, а финальная строка :leveloffset: -1 возвращает всё в исходное состояние.
@@ -129,7 +129,7 @@ leveloffset, заданный в директиве include, не сбрасыв
 А в главном файле собираете нужную версию:
 
 ----
-\include::features.adoc[tag=free]
+include::features.adoc[tag=free]
 ----
 
 [[modularity-includelines]]
@@ -138,7 +138,7 @@ leveloffset, заданный в директиве include, не сбрасыв
 Иногда нужно вставить не весь файл, а только его часть по номерам строк (удобно для больших логов или кода):
 
 ----
-\include::config-example.yml[lines=10..25]
+include::config-example.yml[lines=10..25]
 ----
 
 [[modularity-atributes]]
@@ -182,12 +182,12 @@ leveloffset, заданный в директиве include, не сбрасыв
 // В главном файле для модели X100
 :model: X100
 :max-speed: 20 стр/мин
-\include::printer-manual.adoc[]
+include::printer-manual.adoc[]
 
 // В главном файле для модели X200
 :model: X200
 :max-speed: 35 стр/мин
-\include::printer-manual.adoc[]
+include::printer-manual.adoc[]
 ----
 
 Внутри printer-manual.adoc будет просто написано: Наш принтер {model} печатает со скоростью {max-speed}. — и это сработает для обеих моделей.
