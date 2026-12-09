@@ -29,8 +29,8 @@ Telegram: @pokataev_igor
 
 1. Клонируйте репозиторий:
 ```bash
-   git clone https://github.com/ваш-логин/asciidoc-tutorial.git
-   cd asciidoc-tutorial
+   git clone https://github.com/igor-pokataev/my_asciidoc_project
+   cd my_asciidoc_project
 ```
 2. Установите Asciidoctor (если еще не установлен):
 ```
@@ -48,12 +48,12 @@ gem install asciidoctor
 ### Структура проекта
 
 ````
-asciidoc-tutorial/
+my_asciidoc_project/
 ├── docs/
 │   ├── index.adoc               # Главный файл (сборщик)
 │   ├── chapters/
 │   │   ├── 01_syntax_basics.adoc       # Основы синтаксиса
-│   │   └── 02-modularity.adoc   # Модульность и атрибуты
+│   │   └── 02_modularity.adoc   # Модульность и атрибуты
 │   └── images/                  # Изображения (если есть)
 └── README.md
 ````
