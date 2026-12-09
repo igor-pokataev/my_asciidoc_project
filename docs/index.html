@@ -444,37 +444,41 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_введение">1. Введение</a></li>
 <li><a href="#_основные_правила_разметки_asciidoc">2. 📝 Основные правила разметки AsciiDoc</a>
 <ul class="sectlevel2">
-<li><a href="#_заголовки_используется_6_уровней">2.1. Заголовки. Используется 6 уровней</a></li>
-<li><a href="#_форматирование_текста">2.2. Форматирование текста</a></li>
-<li><a href="#_абзацы_и_переносы_строк">2.3. Абзацы и переносы строк</a></li>
-<li><a href="#_списки">2.4. Списки</a></li>
-<li><a href="#_ссылки_и_изображения">2.5. Ссылки и изображения</a></li>
-<li><a href="#_сноски">2.6. Сноски</a></li>
-<li><a href="#_блоки_кода">2.7. Блоки кода</a></li>
-<li><a href="#_литеральные_блоки_literal_blocks_для_схем_и_деревьев">2.8. Литеральные блоки (Literal Blocks) — для схем и деревьев</a>
+<li><a href="#syntax-headings">2.1. Заголовки. Используется 6 уровней</a></li>
+<li><a href="#syntax-format">2.2. Форматирование текста</a></li>
+<li><a href="#syntax-abzac">2.3. Абзацы и переносы строк</a></li>
+<li><a href="#syntax-spiski">2.4. Списки</a></li>
+<li><a href="#syntax-links_img">2.5. Ссылки и изображения</a>
+<ul class="sectlevel3">
+<li><a href="#syntax-realid">2.5.1. Явные ID (Якоря) и ссылки между файлами</a></li>
+</ul>
+</li>
+<li><a href="#syntax-snoski">2.6. Сноски</a></li>
+<li><a href="#syntax-codeblock">2.7. Блоки кода</a></li>
+<li><a href="#syntax-literblock">2.8. Литеральные блоки (Literal Blocks) — для схем и деревьев</a>
 <ul class="sectlevel3">
 <li><a href="#_способ_1_обрамление_точками_рекомендуемый">2.8.1. Способ 1: Обрамление точками (Рекомендуемый)</a></li>
 <li><a href="#_способ_2_отступ_быстрый">2.8.2. Способ 2: Отступ (Быстрый)</a></li>
 </ul>
 </li>
-<li><a href="#_блоки_предупреждений_admonitions">2.9. Блоки предупреждений (Admonitions)</a></li>
-<li><a href="#_боковые_панели">2.10. Боковые панели</a></li>
-<li><a href="#_блоки_с_разделителями">2.11. Блоки с разделителями</a></li>
-<li><a href="#_закомментировать_что_либо">2.12. Закомментировать что либо</a></li>
-<li><a href="#_таблицы">2.13. Таблицы</a>
+<li><a href="#syntax-admontions">2.9. Блоки предупреждений (Admonitions)</a></li>
+<li><a href="#syntax-sidebar">2.10. Боковые панели</a></li>
+<li><a href="#syntax-blockdel">2.11. Блоки с разделителями</a></li>
+<li><a href="#syntax-commit">2.12. Закомментировать что либо</a></li>
+<li><a href="#syntax-table">2.13. Таблицы</a>
 <ul class="sectlevel3">
 <li><a href="#_как_формировать_сами_таблицы">2.13.1. Как формировать сами таблицы</a></li>
 <li><a href="#_настройки_оформления">2.13.2. Настройки оформления</a></li>
 </ul>
 </li>
-<li><a href="#_основные_макросы_asciidoc">2.14. Основные макросы AsciiDoc</a></li>
-<li><a href="#_математические_формулы">2.15. Математические формулы</a></li>
-<li><a href="#_управление_документом_глобальные_настройки">2.16. Управление документом. Глобальные настройки</a>
+<li><a href="#syntax-keyconst">2.14. Ключевые конструкции AsciiDoc</a></li>
+<li><a href="#syntax-math">2.15. Математические формулы</a></li>
+<li><a href="#syntax-global">2.16. Управление документом. Глобальные настройки</a>
 <ul class="sectlevel3">
-<li><a href="#_глубина_нумерации_заголовков_sectnumlevels">2.16.1. Глубина нумерации заголовков (sectnumlevels)</a></li>
+<li><a href="#syntax-numberhead">2.16.1. Глубина нумерации заголовков (sectnumlevels)</a></li>
 </ul>
 </li>
-<li><a href="#_атрибуты_как_переменные_глобальные_замены">2.17. Атрибуты как переменные (Глобальные замены)</a>
+<li><a href="#syntax-atributes">2.17. Атрибуты как переменные (Глобальные замены)</a>
 <ul class="sectlevel3">
 <li><a href="#_где_объявлять_атрибуты">2.17.1. Где объявлять атрибуты?</a></li>
 <li><a href="#_единая_точка_правды">2.17.2. Единая точка правды</a></li>
@@ -488,15 +492,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#_модульность_и_переиспользование">3. 🧩 Модульность и переиспользование</a>
 <ul class="sectlevel2">
-<li><a href="#_модульность_через_include_сборка_из_кусочков">3.1. Модульность через include (Сборка из кусочков)</a>
+<li><a href="#modularity-include">3.1. Модульность через include (Сборка из кусочков)</a>
 <ul class="sectlevel3">
-<li><a href="#_код_в_главном_файле">3.1.1. Код в главном файле</a></li>
-<li><a href="#_сдвиг_уровней_заголовков_leveloffset">3.1.2. Сдвиг уровней заголовков (leveloffset)</a></li>
-<li><a href="#_включение_по_тегам_выборочная_сборка">3.1.3. Включение по тегам (Выборочная сборка)</a></li>
-<li><a href="#_включение_конкретных_строк_lines">3.1.4. Включение конкретных строк (lines)</a></li>
+<li><a href="#modularity-codemainfile">3.1.1. Код в главном файле</a></li>
+<li><a href="#modularity-leveloffset">3.1.2. Сдвиг уровней заголовков (leveloffset)</a></li>
+<li><a href="#modularity-includetag">3.1.3. Включение по тегам (Выборочная сборка)</a></li>
+<li><a href="#modularity-includelines">3.1.4. Включение конкретных строк (lines)</a></li>
 </ul>
 </li>
-<li><a href="#_атрибуты_как_переменные_глобальные_замены_2">3.2. Атрибуты как переменные (Глобальные замены)</a>
+<li><a href="#modularity-atributes">3.2. Атрибуты как переменные (Глобальные замены)</a>
 <ul class="sectlevel3">
 <li><a href="#_где_объявлять_атрибуты_2">3.2.1. Где объявлять атрибуты?</a></li>
 <li><a href="#_единая_точка_правды_2">3.2.2. Единая точка правды</a></li>
@@ -505,7 +509,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_передача_параметров_через_cli_2">3.2.5. Передача параметров через CLI</a></li>
 </ul>
 </li>
-<li><a href="#_бонус_совмещение_этих_двух_фич">3.3. 🚀 Бонус: Совмещение этих двух фич</a></li>
+<li><a href="#modularity-bonusbothfitch">3.3. 🚀 Бонус: Совмещение этих двух фич</a></li>
 </ul>
 </li>
 </ul>
@@ -524,7 +528,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <h2 id="_основные_правила_разметки_asciidoc">2. 📝 Основные правила разметки AsciiDoc</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_заголовки_используется_6_уровней">2.1. Заголовки. Используется 6 уровней</h3>
+<h3 id="syntax-headings">2.1. Заголовки. Используется 6 уровней</h3>
 <div class="paragraph">
 <p>Заголовки обозначаются знаком равенства = в начале строки. Количество = определяет уровень заголовка. Обратите внимание, что между = и текстом должен быть пробел.</p>
 </div>
@@ -549,7 +553,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_форматирование_текста">2.2. Форматирование текста</h3>
+<h3 id="syntax-format">2.2. Форматирование текста</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -559,7 +563,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>Курсив: <em>текст</em></p>
 </li>
 <li>
-<p>Моноширинный: <code>текст</code></p>
+<p>Моноширинный: <code>текст</code> (делает текст «кодом»).</p>
 </li>
 </ul>
 </div>
@@ -568,7 +572,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_абзацы_и_переносы_строк">2.3. Абзацы и переносы строк</h3>
+<h3 id="syntax-abzac">2.3. Абзацы и переносы строк</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -581,7 +585,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_списки">2.4. Списки</h3>
+<h3 id="syntax-spiski">2.4. Списки</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -597,7 +601,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_ссылки_и_изображения">2.5. Ссылки и изображения</h3>
+<h3 id="syntax-links_img">2.5. Ссылки и изображения</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -608,9 +612,128 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 </ul>
 </div>
+<div class="sect3">
+<h4 id="syntax-realid">2.5.1. Явные ID (Якоря) и ссылки между файлами</h4>
+<div class="paragraph">
+<p>По умолчанию Asciidoctor создает ID для заголовка на основе его текста (например, <code>#_введение</code>). Это работает, но есть два минуса:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Если вы переименуете заголовок, все старые ссылки на него сломаются.</p>
+</li>
+<li>
+<p>Кириллические якоря выглядят некрасиво в адресной строке.</p>
+</li>
+</ol>
+</div>
+<div class="sect4">
+<h5 id="_два_подхода_к_управлению_id_в_документе">2.5.1.1. Два подхода к управлению ID в документе</h5>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+1. ID всегда пишется на <strong>латинице, без пробелов и спецсимволов</strong>. Только буквы, цифры и дефис. Кириллица в ID вызовет ошибку и/или сломает ссылку.
+<br>
+2. [[id]] всегда идет вплотную к заголовку (или к блоку, к которому он относится). Без пробелов и пустых строк
+<br>
+<strong>Пример</strong>: <code>[[intro]]</code>, <code>[[syntax-headings]]</code>
+<br>
+<br>
+<code>[[syntax-spiski]]</code>
+<br>
+<code>== Списки</code>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect5">
+<h6 id="_ручной_надежный">2.5.1.1.1. Ручной (надежный)</h6>
+<div class="paragraph">
+<p>Задавайте явные ID перед заголовком. Поскольку при сборке все файлы склеиваются в один документ, <strong>ID должны быть уникальными во всем проекте</strong>.
+<br>
+Используйте префикс с названием файла.</p>
+</div>
+<div class="paragraph">
+<p>Пример задания ID в файлах:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">// В файле 01-syntax.adoc
+[[syntax-headings]]
+== Заголовки
+
+// В файле 02-modularity.adoc
+[[modularity-include]]
+== Модульность через include</code></pre>
+</div>
+</div>
+</div>
+<div class="sect5">
+<h6 id="_автоматический_ленивый">2.5.1.1.2. Автоматический (ленивый)</h6>
+<div class="paragraph">
+<p>Вы задаете глобальные атрибуты в главном файле, и Asciidoctor сам генерирует ID для всех заголовков.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">// В главном файле index.adoc
+:idprefix: doc-
+:idseparator: -</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+этот способ работает, только если вы <strong>НЕ задали ID вручную</strong>.
+<br>
+Если задали — атрибуты проигнорируются.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="syntax-sendid">2.5.1.2. Как ссылаться на якорь:</h5>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Внутри одного файла</strong> используйте <code><a href="#id">[id]</a></code>:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">Подробнее см. &lt;&lt;syntax-headings&gt;&gt;.</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Из другого файла</strong> используйте <code>xref</code> с указанием имени файла и ID:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-asciidoc" data-lang="asciidoc">Подробнее см. xref:01-syntax.adoc#syntax-headings[раздел "Заголовки"].</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Благодаря префиксам, вам не нужно запоминать все ID. Вы просто знаете, что якоря из файла <code>01-syntax.adoc</code> начинаются с <code>syntax-</code>, а из <code>02-modularity.adoc</code> — с <code>modularity-</code>.</p>
+</div>
+</div>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_сноски">2.6. Сноски</h3>
+<h3 id="syntax-snoski">2.6. Сноски</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -620,7 +743,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </div>
 </div>
 <div class="sect2">
-<h3 id="_блоки_кода">2.7. Блоки кода</h3>
+<h3 id="syntax-codeblock">2.7. Блоки кода</h3>
 <div class="paragraph">
 <p>Используйте четыре дефиса ---- для обрамления блока кода, внутри сохраняются исходные отступы и форматирование. Можно также указать язык для подсветки синтаксиса.</p>
 </div>
@@ -633,7 +756,7 @@ end</code></pre>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_литеральные_блоки_literal_blocks_для_схем_и_деревьев">2.8. Литеральные блоки (Literal Blocks) — для схем и деревьев</h3>
+<h3 id="syntax-literblock">2.8. Литеральные блоки (Literal Blocks) — для схем и деревьев</h3>
 <div class="paragraph">
 <p>Обычный текст в AsciiDoc «схлопывает» лишние пробелы и переносы строк. Если вам нужно сохранить точное форматирование (например, для схемы каталогов, ASCII-арта или текста с жесткими отступами), используйте <strong>литеральный блок</strong>.</p>
 </div>
@@ -708,7 +831,7 @@ my-project/
 </div>
 </div>
 <div class="sect2">
-<h3 id="_блоки_предупреждений_admonitions">2.9. Блоки предупреждений (Admonitions)</h3>
+<h3 id="syntax-admontions">2.9. Блоки предупреждений (Admonitions)</h3>
 <div class="paragraph">
 <p>В начале абзаца используйте заглавные ключевые слова, чтобы выделить важную информацию. Поддерживаются пять типов:</p>
 </div>
@@ -743,7 +866,7 @@ my-project/
 </div>
 </div>
 <div class="sect2">
-<h3 id="_боковые_панели">2.10. Боковые панели</h3>
+<h3 id="syntax-sidebar">2.10. Боковые панели</h3>
 <div class="paragraph">
 <p>Боковые панели (Sidebars)</p>
 </div>
@@ -763,7 +886,7 @@ my-project/
 </div>
 </div>
 <div class="sect2">
-<h3 id="_блоки_с_разделителями">2.11. Блоки с разделителями</h3>
+<h3 id="syntax-blockdel">2.11. Блоки с разделителями</h3>
 <div class="paragraph">
 <p>Для вставки цитат, примеров или другого специального содержимого можно использовать блоки с разделителями, например, три дефиса --- для обрамления блока цитаты.</p>
 </div>
@@ -779,7 +902,7 @@ my-project/
 </div>
 </div>
 <div class="sect2">
-<h3 id="_закомментировать_что_либо">2.12. Закомментировать что либо</h3>
+<h3 id="syntax-commit">2.12. Закомментировать что либо</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -808,7 +931,7 @@ my-project/
 <!-- мой секретный текст -->
 </div>
 <div class="sect2">
-<h3 id="_таблицы">2.13. Таблицы</h3>
+<h3 id="syntax-table">2.13. Таблицы</h3>
 <div class="sect3">
 <h4 id="_как_формировать_сами_таблицы">2.13.1. Как формировать сами таблицы</h4>
 <div class="paragraph">
@@ -1062,7 +1185,7 @@ my-project/
 <div class="ulist">
 <ul>
 <li>
-<p>".Основные макросы AsciiDoc"</p>
+<p>".Ключевые конструкции AsciiDoc"</p>
 </li>
 </ul>
 </div>
@@ -1070,9 +1193,9 @@ my-project/
 </div>
 </div>
 <div class="sect2">
-<h3 id="_основные_макросы_asciidoc">2.14. Основные макросы AsciiDoc</h3>
+<h3 id="syntax-keyconst">2.14. Ключевые конструкции AsciiDoc</h3>
 <table class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 1. Основные макросы AsciiDoc</caption>
+<caption class="title">Table 1. Ключевые конструкции AsciiDoc</caption>
 <colgroup>
 <col style="width: 22.2222%;">
 <col style="width: 33.3333%;">
@@ -1161,7 +1284,7 @@ include::shared.adoc[tag=my-excerpt]</code></p></td>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_математические_формулы">2.15. Математические формулы</h3>
+<h3 id="syntax-math">2.15. Математические формулы</h3>
 <div class="paragraph">
 <p>Часто тексты на научные и технические темы включают математические обозначения. Такой функциональности нет ни в HTML, ни в AsciiDoc. Но в последнем есть обозначения математических формул, которые обрабатываются сторонними плагинами, например, <strong>MathJax</strong>.</p>
 </div>
@@ -1200,7 +1323,7 @@ include::shared.adoc[tag=my-excerpt]</code></p></td>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_управление_документом_глобальные_настройки">2.16. Управление документом. Глобальные настройки</h3>
+<h3 id="syntax-global">2.16. Управление документом. Глобальные настройки</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1218,7 +1341,7 @@ include::shared.adoc[tag=my-excerpt]</code></p></td>
 </ul>
 </div>
 <div class="sect3">
-<h4 id="_глубина_нумерации_заголовков_sectnumlevels">2.16.1. Глубина нумерации заголовков (sectnumlevels)</h4>
+<h4 id="syntax-numberhead">2.16.1. Глубина нумерации заголовков (sectnumlevels)</h4>
 <div class="paragraph">
 <p>По умолчанию, когда вы включаете нумерацию через :sectnums:, AsciiDoc нумерует заголовки только с 1-го по 3-й уровень (то есть ==, ===, ====). Если в вашем документе есть более глубокие уровни (===== и ======), они останутся без номеров.</p>
 </div>
@@ -1234,7 +1357,7 @@ include::shared.adoc[tag=my-excerpt]</code></p></td>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_важные_нюансы">2.16.1.1. Важные нюансы:</h5>
+<h5 id="_важные_нюансы">2.16.1.1. Важные нюансы</h5>
 <div class="ulist">
 <ul>
 <li>
@@ -1264,7 +1387,7 @@ include::shared.adoc[tag=my-excerpt]</code></p></td>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_атрибуты_как_переменные_глобальные_замены">2.17. Атрибуты как переменные (Глобальные замены)</h3>
+<h3 id="syntax-atributes">2.17. Атрибуты как переменные (Глобальные замены)</h3>
 <div class="paragraph">
 <p>Атрибуты в AsciiDoc — это не просто настройки (как :toc:), это самая настоящая система переменных.</p>
 </div>
@@ -1415,7 +1538,7 @@ include::printer-manual.adoc[]</pre>
 <p>Скачайте дистрибутив версии 2.5.</p>
 </div>
 <div class="sect2">
-<h3 id="_модульность_через_include_сборка_из_кусочков">3.1. Модульность через include (Сборка из кусочков)</h3>
+<h3 id="modularity-include">3.1. Модульность через include (Сборка из кусочков)</h3>
 <div class="paragraph">
 <p>Когда документ разрастается, держать его в одном файле неудобно, сложно искать нужный кусок, а если над проектом работает команда — возникают постоянные конфликты при слиянии (merge conflicts).</p>
 </div>
@@ -1438,7 +1561,7 @@ include::printer-manual.adoc[]</pre>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_код_в_главном_файле">3.1.1. Код в главном файле</h4>
+<h4 id="modularity-codemainfile">3.1.1. Код в главном файле</h4>
 <div class="listingblock">
 <div class="content">
 <pre>= Моя Супер Книга
@@ -1457,7 +1580,7 @@ include::chapters/03-usage.adoc[]</pre>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_сдвиг_уровней_заголовков_leveloffset">3.1.2. Сдвиг уровней заголовков (leveloffset)</h4>
+<h4 id="modularity-leveloffset">3.1.2. Сдвиг уровней заголовков (leveloffset)</h4>
 <div class="paragraph">
 <p>Представьте, что вы пишете статью, и в файле <strong>01-intro.adoc</strong> заголовок выглядит как <strong>== Введение (второй уровень)</strong>. Но если вы включаете его в книгу, где <strong>= Моя Супер Книга</strong> — это первый уровень, то <strong>«Введение»</strong> должно быть вторым.
 Если же вы включите этот же файл в другой документ, где он должен быть третьим уровнем, вам не придется переписывать сам файл.</p>
@@ -1531,7 +1654,7 @@ include::chapter03.adoc[]
 </div>
 </div>
 <div class="sect3">
-<h4 id="_включение_по_тегам_выборочная_сборка">3.1.3. Включение по тегам (Выборочная сборка)</h4>
+<h4 id="modularity-includetag">3.1.3. Включение по тегам (Выборочная сборка)</h4>
 <div class="paragraph">
 <p>Допустим, у вас есть один файл с примерами кода, но для разных версий продукта (Pro и Free) нужны разные куски.</p>
 </div>
@@ -1564,7 +1687,7 @@ include::chapter03.adoc[]
 </div>
 </div>
 <div class="sect3">
-<h4 id="_включение_конкретных_строк_lines">3.1.4. Включение конкретных строк (lines)</h4>
+<h4 id="modularity-includelines">3.1.4. Включение конкретных строк (lines)</h4>
 <div class="paragraph">
 <p>Иногда нужно вставить не весь файл, а только его часть по номерам строк (удобно для больших логов или кода):</p>
 </div>
@@ -1576,7 +1699,7 @@ include::chapter03.adoc[]
 </div>
 </div>
 <div class="sect2">
-<h3 id="_атрибуты_как_переменные_глобальные_замены_2">3.2. Атрибуты как переменные (Глобальные замены)</h3>
+<h3 id="modularity-atributes">3.2. Атрибуты как переменные (Глобальные замены)</h3>
 <div class="paragraph">
 <p>Атрибуты в AsciiDoc — это не просто настройки (как :toc:), это самая настоящая система переменных.</p>
 </div>
@@ -1593,7 +1716,7 @@ include::chapter03.adoc[]
 </ul>
 </div>
 <div class="paragraph">
-<p>Скачайте дистрибутив версии 2.5. Смотри пример в СААААМОМ начале!</p>
+<p>Скачайте дистрибутив версии 2.5. <strong>Смотри пример в перед главой → <a href="#modularity-include">Модульность через include (Сборка из кусочков)</a>!</strong></p>
 </div>
 <div class="ulist">
 <ul>
@@ -1665,7 +1788,7 @@ include::printer-manual.adoc[]</pre>
 <div class="sect3">
 <h4 id="_встроенные_системные_атрибуты_2">3.2.4. Встроенные (системные) атрибуты</h4>
 <div class="paragraph">
-<p>AsciiDoc уже имеет кучу встроенных переменных, которые работают «из коробки»:</p>
+<p>AsciiDoc уже имеет встроенныt переменных, которые работают «из коробки», например:</p>
 </div>
 <div class="ulist">
 <ul>
@@ -1700,7 +1823,7 @@ include::printer-manual.adoc[]</pre>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_бонус_совмещение_этих_двух_фич">3.3. 🚀 Бонус: Совмещение этих двух фич</h3>
+<h3 id="modularity-bonusbothfitch">3.3. 🚀 Бонус: Совмещение этих двух фич</h3>
 <div class="paragraph">
 <p>Самое интересное начинается, когда вы используете их вместе. Вы делаете один большой документ, разбиваете его на модули через <strong>include</strong>, а все названия продуктов, версии и имена серверов выносите в атрибуты в самом начале.</p>
 </div>
