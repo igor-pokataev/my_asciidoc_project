@@ -35,19 +35,20 @@ my-project/
 [[modularity-codemainfile]]
 === Код в главном файле
 
+[source,asciidoc,subs="verbatim"]
 ----
 = Моя Супер Книга
 :doctype: book
 
 // Включаем главы по очереди
-include::chapters/01-intro.adoc[]
+\include::chapters/01-intro.adoc[]
 
-include::chapters/02-install.adoc[]
+\include::chapters/02-install.adoc[]
 
 // А этот файл можно вставить как в начало, так и в конец
-include::shared/disclaimer.adoc[]
+\include::shared/disclaimer.adoc[]
 
-include::chapters/03-usage.adoc[]
+\include::chapters/03-usage.adoc[][]
 ----
 
 [[modularity-leveloffset]]
@@ -58,9 +59,10 @@ include::chapters/03-usage.adoc[]
 
 Вы управляете этим из главного файла:
 
+[source,asciidoc,subs="verbatim"]
 ----
 // Сделать все заголовки внутри файла на один уровень ниже
-include::chapters/01-intro.adoc[leveloffset=+1]
+\include::chapters/01-intro.adoc[leveloffset=+1]
 ----
 
 ==== Важно. Сдвиг уровней не сбрасывается автоматически
@@ -69,10 +71,11 @@ leveloffset, заданный в директиве include, не сбрасыв
 
 * Если вы используете относительный сдвиг прямо в директиве:
 
+[source,asciidoc,subs="verbatim"]
 ----
-include::chapter01.adoc[leveloffset=+1]
+\include::chapter01.adoc[leveloffset=+1]
 
-include::chapter02.adoc[]   // ← этот файл тоже получит сдвиг +1!
+\include::chapter02.adoc[]   // ← этот файл тоже получит сдвиг +1!
 ----
 
 Второй include «унаследует» сдвиг от первого, даже если вы его не указали. Чтобы этого избежать, есть два подхода.
@@ -81,11 +84,12 @@ include::chapter02.adoc[]   // ← этот файл тоже получит с�
 
 Самый надёжный способ — явно вернуть смещение к нулю после включения:
 
+[source,asciidoc,subs="verbatim"]
 ----
-include::chapter01.adoc[leveloffset=+1]
+\include::chapter01.adoc[leveloffset=+1]
 :leveloffset: -1
 
-include::chapter02.adoc[]
+\include::chapter02.adoc[]
 ----
 
 Строка :leveloffset: -1 компенсирует предыдущий сдвиг +1 и возвращает уровень заголовков к исходному состоянию .
@@ -94,11 +98,12 @@ include::chapter02.adoc[]
 
 Если вы включаете много глав с одинаковым сдвигом, удобнее задать leveloffset один раз вокруг всех директив:
 
+[source,asciidoc,subs="verbatim"]
 ----
 :leveloffset: +1
-include::chapter01.adoc[]
-include::chapter02.adoc[]
-include::chapter03.adoc[]
+\include::chapter01.adoc[]
+\include::chapter02.adoc[]
+\include::chapter03.adoc[]
 :leveloffset: -1
 ----
 
@@ -128,8 +133,9 @@ include::chapter03.adoc[]
 
 А в главном файле собираете нужную версию:
 
+[source,asciidoc,subs="verbatim"]
 ----
-include::features.adoc[tag=free]
+\include::features.adoc[tag=free]
 ----
 
 [[modularity-includelines]]
@@ -137,8 +143,9 @@ include::features.adoc[tag=free]
 
 Иногда нужно вставить не весь файл, а только его часть по номерам строк (удобно для больших логов или кода):
 
+[source,asciidoc,subs="verbatim"]
 ----
-include::config-example.yml[lines=10..25]
+\include::config-example.yml[lines=10..25]
 ----
 
 [[modularity-atributes]]
@@ -152,11 +159,11 @@ include::config-example.yml[lines=10..25]
 
 * Глобально: В самом верху файла (сразу после главного заголовка = ...). Тогда они работают по всему документу.
 
-Скачайте дистрибутив версии {full-version}. **Смотри пример перед главой → <<modularity-include>>!**
+Скачайте дистрибутив версии \{full-version} → {full-version}. **Смотри пример перед главой → <<modularity-include>>!**
 
 * Локально: Прямо перед нужным абзацем. Тогда они сработают только для следующего за ними куска текста.
 
-* В отдельном файле: Если вы используете **include::chapter.adoc[]**, вы можете объявить атрибуты внутри этого файла. Они будут работать только внутри него, если главный файл их не перезапишет.
+* В отдельном файле: Если вы используете **\include::chapter.adoc[]**, вы можете объявить атрибуты внутри этого файла. Они будут работать только внутри него, если главный файл их не перезапишет.
 
 Пример использования:
 
@@ -178,16 +185,17 @@ include::config-example.yml[lines=10..25]
 
 Если вы пишете инструкцию для 10 разных моделей принтера, вам не нужно копировать текст 10 раз. Вы пишете один файл-шаблон, а переменные подставляете в зависимости от модели:
 
+[source,asciidoc,subs="verbatim"]
 ----
 // В главном файле для модели X100
 :model: X100
 :max-speed: 20 стр/мин
-include::printer-manual.adoc[]
+\include::printer-manual.adoc[]
 
 // В главном файле для модели X200
 :model: X200
 :max-speed: 35 стр/мин
-include::printer-manual.adoc[]
+\include::printer-manual.adoc[]
 ----
 
 Внутри printer-manual.adoc будет просто написано: Наш принтер {model} печатает со скоростью {max-speed}. — и это сработает для обеих моделей.
@@ -196,6 +204,7 @@ include::printer-manual.adoc[]
 
 Вы можете использовать переменные внутри других переменных:
 
+[source,asciidoc,subs="verbatim"]
 ----
 :major-version: 2
 :minor-version: 5
@@ -231,4 +240,4 @@ asciidoctor -a version=3.0.0 book.adoc
 
 Самое интересное начинается, когда вы используете их вместе. Вы делаете один большой документ, разбиваете его на модули через **include**, а все названия продуктов, версии и имена серверов выносите в атрибуты в самом начале.
 
-Если вам завтра нужно будет собрать документацию для другой версии вашего продукта, вы просто меняете одну строчку с атрибутом **:version:** в главном файле, нажимаете «Экспорт», и получаете готовый файл, где везде корректно обновилась версия, не редактируя при этом ни одной главы. Это и есть настоящая магия :)
+Если вам завтра нужно будет собрать документацию для другой версии вашего продукта, вы просто меняете одну строчку с атрибутом **version** в главном файле, нажимаете «Экспорт», и получаете готовый файл, где везде корректно обновилась версия, не редактируя при этом ни одной главы. Это и есть настоящая магия :)
