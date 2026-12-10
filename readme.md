@@ -79,7 +79,7 @@ gem install asciidoctor
 asciidoctor docs/index.adoc
 ```
 
-Результат → `docs/index.html`. Картинки не копируются: Asciidoctor ссылается на `images/...` относительно `docs/`, поэтому `docs/images/` должна лежать рядом с `index.html`. Откройте `docs/index.html` в браузере.
+Результат → `docs/index.html`. Картинки не копируются: Asciidoctor ссылается на `images/...` относительно `docs/`, поэтому папка `docs/images/` должна лежать рядом с `index.html`. Откройте `docs/index.html` в браузере.
 
 > **Примечание**: при сборке через CI результат кладётся в `docs/_site/` (вместе с копией картинок). При локальной сборке без `-o` — в `docs/`, и картинки берутся из `docs/images/` напрямую. HTML в обоих случаях идентичен.
 
@@ -96,7 +96,7 @@ my_asciidoc_project/
 │   │   ├── 01_syntax_basics.adoc   # Основы синтаксиса
 │   │   └── 02_modularity.adoc      # Модульность и атрибуты
 │   └── images/                  # Изображения (подключаются через :imagesdir:)
-└── readme.md
+└── README.md
 ````
 
 ## 🔄 Как работает автодеплой
